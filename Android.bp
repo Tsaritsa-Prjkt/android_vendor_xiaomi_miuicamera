@@ -366,10 +366,23 @@ cc_prebuilt_library_shared {
 	soc_specific: true,
 }
 
+genrule {
+	name: "MiuiCamera_apk",
+	srcs: [
+		"proprietary/system/priv-app/MiuiCamera/MiuiCamera.apk.part00",
+		"proprietary/system/priv-app/MiuiCamera/MiuiCamera.apk.part01",
+		"proprietary/system/priv-app/MiuiCamera/MiuiCamera.apk.part02",
+		"proprietary/system/priv-app/MiuiCamera/MiuiCamera.apk.part03",
+		"proprietary/system/priv-app/MiuiCamera/MiuiCamera.apk.part04",
+	],
+	out: ["MiuiCamera.apk"],
+	cmd: "cat $(in) > $(out)",
+}
+
 android_app_import {
 	name: "MiuiCamera",
 	owner: "xiaomi",
-	apk: "proprietary/system/priv-app/MiuiCamera/MiuiCamera.apk",
+	apk: ":MiuiCamera_apk",
 	overrides: ["Aperture", "Camera", "Camera2", "GoogleCameraGo"],
 	certificate: "platform",
 	dex_preopt: {
